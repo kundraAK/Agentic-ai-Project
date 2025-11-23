@@ -1,0 +1,7 @@
+openai
+python-dotenv
+fpdf
+flask
+langchain
+langgraph
+langchain-core

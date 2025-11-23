@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agentic X | AI Powered Content Creation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Agentic X: AI Powered Content Creation</h1>
+        <p>Transform your ideas into polished articles, scripts, and more.</p>
+
+        <div class="form-section">
+            <form method="POST" action="/">
+                <label for="topic">Content Idea / Topic:</label>
+                <input type="text" id="topic" name="topic" placeholder="e.g., The Future of AI in Education" required>
+                
+                <div class="input-group">
+                    <div style="flex: 1;">
+                        <label for="content_type">Content Type:</label>
+                        <select id="content_type" name="content_type" required>
+                            <option value="Blog Article">Blog Article</option>
+                            <option value="Social Media Caption">Social Media Caption</option>
+                            <option value="YouTube Script">YouTube Script</option>
+                            <option value="Newsletter">Newsletter</option>
+                            <option value="Presentation Slides">Presentation Slides</option>
+                        </select>
+                    </div>
+
+                    <div style="flex: 1;">
+                        <label for="tone">Tone:</label>
+                        <select id="tone" name="tone" required>
+                            <option value="Professional">Professional</option>
+                            <option value="Engaging">Engaging</option>
+                            <option value="Casual">Casual</option>
+                            <option value="Informative">Informative</option>
+                        </select>
+                    </div>
+                </div>
+
+                <label for="pipeline_choice">Execution Pipeline:</label>
+                <div class="radio-group">
+                    <input type="radio" id="classic_chain" name="pipeline_choice" value="classic_chain" checked>
+                    <label for="classic_chain">Classic Chain (Sequential)</label>
+                    <input type="radio" id="langgraph_graph" name="pipeline_choice" value="langgraph_graph">
+                    <label for="langgraph_graph">LangGraph (Advanced Workflow)</label>
+                </div>
+                
+                <button type="submit">Generate Content</button>
+            </form>
+        </div>
+
+        {% if results %}
+        <div class="results-section">
+            <h2>Generated Content</h2>
+            <div class="metadata">
+                <p><strong>Pipeline Used:</strong> {{ results.pipeline }}</p>
+                <p><strong>Suggested SEO Keywords:</strong> {{ results.keywords }}</p>
+            </div>
+
+            <div class="content-display">
+                {% if results.image_url %}
+                <img src="{{ results.image_url }}" alt="AI Generated Visual" class="generated-image">
+                <p class="image-url-text">Visual URL: <a href="{{ results.image_url }}" target="_blank">View Image</a></p>
+                {% endif %}
+
+                <h3>Final Polished Content:</h3>
+                <pre>{{ results.final_content }}</pre> 
+            </div>
+
+            <div class="export-links">
+                <h3>Export:</h3>
+                <a href="{{ results.pdf_url }}" download class="btn download-btn">Download PDF</a>
+                <a href="{{ results.md_url }}" download class="btn download-btn">Download Markdown</a>
+            </div>
+        </div>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
